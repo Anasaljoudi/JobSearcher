@@ -1,0 +1,13 @@
+venv/
+.venv/
+
+.streamlit/secrets.toml
+
+__pycache__/
+*.pyc
+
+jobs.db
+temp_resume.html
+
+.DS_Store
+Resume_TestCo.pdf

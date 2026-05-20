@@ -1,0 +1,98 @@
+@page {
+    size: A4;
+    margin: 24px;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #111;
+    background: white;
+    line-height: 1.45;
+    font-size: 11px;
+}
+
+.resume {
+    width: 100%;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 28px;
+}
+
+h1 {
+    font-size: 28px;
+    margin: 0;
+    font-weight: 700;
+}
+
+h2 {
+    margin-top: 4px;
+    font-size: 16px;
+    font-weight: 400;
+    color: #444;
+}
+
+.top-right {
+    text-align: right;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.top-right p {
+    margin: 0;
+}
+
+section {
+    margin-bottom: 22px;
+}
+
+h3 {
+    font-size: 12px;
+    letter-spacing: 1px;
+    border-bottom: 1px solid #222;
+    padding-bottom: 5px;
+    margin-bottom: 12px;
+}
+
+.item {
+    margin-bottom: 14px;
+}
+
+.item-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    margin-bottom: 2px;
+}
+
+.sub {
+    font-style: italic;
+    color: #444;
+    margin-bottom: 5px;
+}
+
+.focus {
+    color: #555;
+    font-size: 10px;
+}
+
+ul {
+    margin-top: 5px;
+    padding-left: 18px;
+}
+
+li {
+    margin-bottom: 4px;
+}
+
+.skills-block {
+    margin-bottom: 10px;
+}
+
+.skills-block strong {
+    display: block;
+    margin-bottom: 4px;
+}

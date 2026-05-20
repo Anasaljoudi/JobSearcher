@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ name }} Resume</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="resume">
+
+    <header>
+        <div class="top-left">
+            <h1>{{ name }}</h1>
+            <h2>{{ title }}</h2>
+        </div>
+
+        <div class="top-right">
+            <p>{{ phone }}</p>
+            <p>{{ location }}</p>
+            <p>{{ email }}</p>
+            <p>{{ portfolio }}</p>
+            <p>{{ linkedin }}</p>
+        </div>
+    </header>
+
+    <section>
+        <h3>PROFILE</h3>
+        <p>{{ professional_profile }}</p>
+    </section>
+
+    <section>
+        <h3>EDUCATION</h3>
+
+        {% for edu in education %}
+        <div class="item">
+            <div class="item-header">
+                <strong>{{ edu.degree }}</strong>
+                <span>{{ edu.dates }}</span>
+            </div>
+
+            <div class="sub">
+                {{ edu.institution }}
+            </div>
+
+            <div class="focus">
+                {{ edu.focus }}
+            </div>
+        </div>
+        {% endfor %}
+    </section>
+
+    <section>
+        <h3>PROFESSIONAL EXPERIENCE</h3>
+
+        {% for exp in experiences %}
+        <div class="item">
+
+            <div class="item-header">
+                <strong>{{ exp.title }}</strong>
+                <span>{{ exp.dates }}</span>
+            </div>
+
+            <div class="sub">
+                {{ exp.company }}
+            </div>
+
+            <ul>
+                {% for bullet in exp.bullets %}
+                <li>{{ bullet }}</li>
+                {% endfor %}
+            </ul>
+
+        </div>
+        {% endfor %}
+    </section>
+
+    <section>
+        <h3>PORTFOLIO PROJECTS</h3>
+
+        {% for project in projects %}
+        <div class="item">
+
+            <div class="item-header">
+                <strong>{{ project.title }}</strong>
+                <span>{{ project.year }}</span>
+            </div>
+
+            <div class="sub">
+                {{ project.subtitle }}
+            </div>
+
+            <ul>
+                {% for bullet in project.bullets %}
+                <li>{{ bullet }}</li>
+                {% endfor %}
+            </ul>
+
+        </div>
+        {% endfor %}
+    </section>
+
+    <section>
+        <h3>SKILLS</h3>
+
+        <div class="skills-block">
+            <strong>Design & Research</strong>
+            <p>{{ design_skills }}</p>
+        </div>
+
+        <div class="skills-block">
+            <strong>Tools & Technologies</strong>
+            <p>{{ tech_skills }}</p>
+        </div>
+    </section>
+
+    <section>
+        <h3>LANGUAGES</h3>
+        <p>{{ languages }}</p>
+    </section>
+
+</div>
+
+</body>
+</html>

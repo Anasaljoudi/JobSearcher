@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    @page {
+      size: A4;
+      margin: 0;
+    }
+
+    html, body {
+      width: 210mm;
+      height: 297mm;
+      overflow: hidden;
+      font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+      font-size: 9pt;
+      color: #1c1c1c;
+      background: #ffffff;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* ═══════════════════════════════════════
+       OUTER LAYOUT: sidebar + main
+    ═══════════════════════════════════════ */
+    .page {
+      display: flex;
+      width: 210mm;
+      height: 297mm;
+    }
+
+    .sidebar {
+      width: 16mm;
+      background-color: #72daf0;
+      flex-shrink: 0;
+    }
+
+    /* Main is relative so the photo can be absolutely placed */
+    .main {
+      flex: 1;
+      position: relative;
+      padding: 11mm 13mm 10mm 11mm;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* ═══════════════════════════════════════
+       PROFILE PHOTO — absolutely positioned,
+       out of the document flow entirely
+    ═══════════════════════════════════════ */
+    .profile-photo {
+      position: absolute;
+      top: 11mm;
+      right: 13mm;
+      width: 120px;
+      height: auto;
+      display: block;
+      object-fit: contain;
+    }
+
+    /* ═══════════════════════════════════════
+       HEADER — text only, reserve space for photo
+    ═══════════════════════════════════════ */
+    .header {
+      margin-bottom: 5mm;
+    }
+
+    .header h1 {
+      font-size: 22pt;
+      font-weight: 700;
+      color: #111111;
+      line-height: 1.1;
+      margin-bottom: 2mm;
+    }
+
+    .header h1 .subtitle {
+      font-weight: 300;
+      color: #444444;
+    }
+
+    .contact-line {
+      font-size: 8pt;
+      color: #555555;
+      line-height: 1.6;
+      margin-top: 1.5mm;
+    }
+
+    /* ═══════════════════════════════════════
+       SECTION TITLES
+    ═══════════════════════════════════════ */
+    .section-title {
+      font-size: 7.5pt;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #0a8fa8;
+      border-bottom: 1.5px solid #72daf0;
+      padding-bottom: 1.5mm;
+      margin-bottom: 3mm;
+      margin-top: 5mm;
+    }
+
+    /* ═══════════════════════════════════════
+       PROFESSIONAL PROFILE
+       Also reserves space on the right while
+       the photo is still vertically adjacent
+    ═══════════════════════════════════════ */
+    .profile-text {
+      font-size: 9pt;
+      line-height: 1.6;
+      color: #333333;
+      /* Reserve the same 135px so wrapped lines don't go under the photo */
+    }
+
+    /* ═══════════════════════════════════════
+       CORE COMPETENCIES
+    ═══════════════════════════════════════ */
+    .competencies {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2mm 2.5mm;
+      margin-top: 1mm;
+    }
+
+    .competency-pill {
+      background: #edfafe;
+      border: 1px solid #9addf0;
+      border-radius: 4px;
+      padding: 1mm 3.5mm;
+      font-size: 8pt;
+      color: #0a7a93;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    /* ═══════════════════════════════════════
+       EXPERIENCE
+    ═══════════════════════════════════════ */
+    .exp-block {
+      margin-bottom: 4.5mm;
+    }
+
+    .exp-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .exp-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 4mm;
+    }
+
+    .exp-title {
+      font-weight: 700;
+      font-size: 9pt;
+      color: #111111;
+    }
+
+    .exp-dates {
+      font-size: 7.5pt;
+      color: #777777;
+      white-space: nowrap;
+      font-style: italic;
+    }
+
+    .exp-company {
+      font-size: 8pt;
+      color: #0a8fa8;
+      font-weight: 600;
+      margin-top: 0.5mm;
+      margin-bottom: 2mm;
+    }
+
+    .exp-bullets {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .exp-bullets li {
+      position: relative;
+      padding-left: 5mm;
+      line-height: 1.55;
+      color: #333333;
+      font-size: 8.5pt;
+      margin-bottom: 1.2mm;
+    }
+
+    .exp-bullets li::before {
+      content: "▸";
+      position: absolute;
+      left: 0;
+      color: #72daf0;
+      font-size: 9pt;
+      top: 0;
+    }
+
+    /* ═══════════════════════════════════════
+       BOTTOM: EDUCATION + SKILLS
+    ═══════════════════════════════════════ */
+    .bottom-grid {
+      display: flex;
+      gap: 8mm;
+      margin-top: auto;
+      padding-top: 1mm;
+    }
+
+    .edu-col {
+      flex: 1.1;
+    }
+
+    .skills-col {
+      flex: 1;
+    }
+
+    .edu-block {
+      margin-bottom: 3.5mm;
+    }
+
+    .edu-degree {
+      font-weight: 700;
+      font-size: 8.5pt;
+      color: #111111;
+      line-height: 1.35;
+    }
+
+    .edu-institution {
+      font-size: 8pt;
+      color: #555555;
+      line-height: 1.4;
+    }
+
+    .edu-focus {
+      font-size: 7.5pt;
+      color: #777777;
+      line-height: 1.4;
+      margin-top: 0.5mm;
+    }
+
+    .skills-text {
+      font-size: 8pt;
+      line-height: 1.6;
+      color: #333333;
+    }
+
+    .skills-label {
+      font-size: 7.5pt;
+      font-weight: 700;
+      color: #0a8fa8;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-top: 3mm;
+      margin-bottom: 1mm;
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- Cyan left accent bar -->
+  <div class="sidebar"></div>
+
+  <!-- Main content — position:relative so the photo can be placed absolutely -->
+  <div class="main">
+
+    <!-- Profile photo: absolutely placed, zero impact on text flow -->
+
+<div class="header">
+  <h1>{{ data.name }}</h1>
+
+  <div class="contact-line">
+    Interaction & UX Designer
+  </div>
+
+  <div class="contact-line">
+    Malmö, Sweden
+    &nbsp;&bull;&nbsp;
+    anas.aljoudi12@gmail.com
+    &nbsp;&bull;&nbsp;
+    anasaljoudi.com
+    &nbsp;&bull;&nbsp;
+    linkedin.com/in/anasaljoudi
+  </div>
+</div>
+
+    <!-- ── PROFESSIONAL PROFILE ── -->
+    <div class="section-title">Professional Profile</div>
+    <!-- padding-right keeps text clear of the photo while it's still alongside -->
+    <p class="profile-text">{{ data.professional_profile }}</p>
+
+    <!-- ── CORE COMPETENCIES (full width — photo no longer overlaps here) ── -->
+    <div class="section-title">Core Competencies</div>
+    <div class="competencies">
+      {% for comp in data.core_competencies %}
+      <span class="competency-pill">{{ comp }}</span>
+      {% endfor %}
+    </div>
+
+    <!-- ── PROFESSIONAL EXPERIENCE ── -->
+    <div class="section-title">Professional Experience</div>
+
+    {% for exp in data.experiences %}
+    <div class="exp-block">
+      <div class="exp-header">
+        <span class="exp-title">{{ exp.title }}</span>
+        <span class="exp-dates">{{ exp.dates }}</span>
+      </div>
+      <div class="exp-company">{{ exp.company }}</div>
+      {% if exp.bullets %}
+      <ul class="exp-bullets">
+        {% for bullet in exp.bullets %}
+        <li>{{ bullet }}</li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+    </div>
+    {% endfor %}
+
+    <!-- ── EDUCATION + SKILLS ── -->
+    <div class="bottom-grid">
+
+      <div class="edu-col">
+        <div class="section-title" style="margin-top:0">Education</div>
+        {% for edu in data.education %}
+        <div class="edu-block">
+          <div class="edu-degree">{{ edu.degree }}</div>
+          <div class="edu-institution">{{ edu.institution }}&nbsp;&nbsp;|&nbsp;&nbsp;{{ edu.dates }}</div>
+          {% if edu.focus %}
+          <div class="edu-focus">{{ edu.focus }}</div>
+          {% endif %}
+        </div>
+        {% endfor %}
+      </div>
+
+      <div class="skills-col">
+        <div class="section-title" style="margin-top:0">Technical Skills</div>
+        <p class="skills-text">{{ data.technical_skills }}</p>
+        <div class="skills-label">Languages</div>
+        <p class="skills-text">{{ data.languages }}</p>
+
+<div class="skills-label">Portfolio</div>
+<p class="skills-text">anasaljoudi.com</p>
+      </div>
+
+    </div><!-- /bottom-grid -->
+
+  </div><!-- /main -->
+</div><!-- /page -->
+</body>
+</html>
